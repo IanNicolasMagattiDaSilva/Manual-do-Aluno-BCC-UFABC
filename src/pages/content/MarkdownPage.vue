@@ -88,10 +88,10 @@ const html = computed(() => renderMarkdown(parts.value.rest))
  * (h2 Anton 34px, corpo fg-strong 1.7, tabelas com header mono).
  */
 .md-body :deep(h2) {
-  margin:         48px 0 16px;
+  margin:         36px 0 16px;
   font-family:    var(--font-display);
   font-weight:    400;
-  font-size:      34px;
+  font-size:      clamp(26px, 7vw, 34px);
   line-height:    1.1;
   letter-spacing: 0.3px;
   text-transform: uppercase;

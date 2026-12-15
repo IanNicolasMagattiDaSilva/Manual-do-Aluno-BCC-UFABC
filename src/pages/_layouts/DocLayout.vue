@@ -16,7 +16,7 @@
  *   tema    — 'amarelo' | 'azul'
  */
 
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Header, Sidebar, PrevNext } from '@features/navigation'
 import { SearchInput } from '@features/search'
@@ -41,6 +41,10 @@ const props = withDefaults(defineProps<{
 
 const query = ref('')
 const route = useRoute()
+
+/* Menu lateral vira gaveta abaixo de lg; fecha ao trocar de rota. */
+const menuOpen = ref(false)
+watch(() => route.fullPath, () => { menuOpen.value = false })
 
 /*
  * prev/next derivados de content.ts a partir da rota atual. Convertido para
@@ -71,17 +75,32 @@ const showPrevNext = computed(() =>
     </Header>
 
     <div
-      class="max-w-[var(--width-content-doc)] mx-auto px-8 flex flex-wrap gap-12 items-start box-border"
+      class="max-w-[var(--width-content-doc)] mx-auto px-4 sm:px-8 flex flex-wrap lg:gap-12 items-start box-border"
     >
       <!-- Sidebar -->
-      <Sidebar :atual="title" />
+      <!-- Botão do menu (só mobile/tablet) -->
+      <button
+        type="button"
+        class="lg:hidden w-full mt-4 flex items-center justify-between h-11 px-4 border border-border-strong bg-bg-default text-fg-default font-mono text-[13px] font-bold tracking-[2px] uppercase cursor-pointer"
+        :aria-expanded="menuOpen"
+        aria-controls="menu-secoes"
+        @click="menuOpen = !menuOpen"
+      >
+        <span>Menu do manual</span>
+        <span aria-hidden="true">{{ menuOpen ? '−' : '+' }}</span>
+      </button>
+
+      <!-- Sidebar -->
+      <div id="menu-secoes" class="w-full lg:w-auto" :class="menuOpen ? 'block' : 'hidden lg:block'">
+        <Sidebar :atual="title" />
+      </div>
 
       <!-- Conteúdo principal -->
-      <main class="flex-[999_1_560px] min-w-0 py-10 pb-24 max-w-[920px]">
+      <main class="flex-[999_1_560px] min-w-0 py-6 lg:py-10 pb-16 lg:pb-24 max-w-[920px]">
         <Hero v-if="title" :titulo="title" :parte="parte" :tema="tema" />
 
         <!-- Slot para o conteúdo da página -->
-        <div class="mt-10">
+        <div class="mt-8 sm:mt-10">
           <slot />
         </div>
 

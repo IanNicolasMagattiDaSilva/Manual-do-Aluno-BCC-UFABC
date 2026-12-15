@@ -30,7 +30,7 @@ function onKeydown(e: KeyboardEvent) {
 
 <template>
   <label
-    class="relative flex items-center gap-2 border border-border-strong px-3 h-11 min-w-[220px] box-border font-mono text-[13px] text-fg-muted"
+    class="relative flex items-center gap-2 border border-border-strong px-3 h-11 min-w-0 flex-1 sm:flex-none sm:min-w-[220px] box-border font-mono text-[13px] text-fg-muted"
   >
     <!-- Ícone de lupa -->
     <svg

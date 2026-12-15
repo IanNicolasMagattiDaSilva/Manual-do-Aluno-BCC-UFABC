@@ -117,7 +117,7 @@ const facts: Fact[] = [
       <!-- Wafer decorativo -->
       <div
         aria-hidden="true"
-        class="absolute right-0 top-0 w-[960px] h-[720px]"
+        class="absolute right-0 top-0 w-[960px] h-[720px] opacity-40 sm:opacity-100"
       >
         <Wafer
           :tema="tema"
@@ -131,7 +131,7 @@ const facts: Fact[] = [
         />
       </div>
 
-      <div class="relative max-w-[var(--width-content-home)] mx-auto px-8 pt-28 pb-[120px] box-border">
+      <div class="relative max-w-[var(--width-content-home)] mx-auto px-5 sm:px-8 pt-16 sm:pt-28 pb-16 sm:pb-[120px] box-border">
         <!-- Eyebrow com cursor piscante -->
         <p
           class="m-0 mb-5 font-mono text-[14px] font-bold tracking-[4px] uppercase"
@@ -145,7 +145,7 @@ const facts: Fact[] = [
 
         <!-- Título principal -->
         <h1
-          class="m-0 font-display font-normal [font-size:clamp(64px,9vw,128px)] leading-[0.95] uppercase tracking-[0.5px]"
+          class="m-0 font-display font-normal [font-size:clamp(48px,13vw,128px)] leading-[0.95] uppercase tracking-[0.5px]"
           :style="{ color: t.title }"
         >
           Manual<br>do aluno
@@ -153,7 +153,7 @@ const facts: Fact[] = [
 
         <!-- Subtítulo -->
         <p
-          class="mt-5 mb-0 text-[22px] font-semibold"
+          class="mt-5 mb-0 text-[18px] sm:text-[22px] font-semibold"
           :style="{ color: t.text }"
         >
           Do BC&amp;T à Ciência da Computação
@@ -163,7 +163,7 @@ const facts: Fact[] = [
         <div class="flex flex-wrap gap-3 mt-10">
           <RouterLink
             to="/ufabc/campi"
-            class="flex items-center h-[52px] px-6 bg-fg-default text-bg-default no-underline font-semibold"
+            class="flex items-center h-[52px] px-5 sm:px-6 bg-fg-default text-bg-default no-underline font-semibold"
           >
             Começar a leitura →
           </RouterLink>
@@ -179,20 +179,20 @@ const facts: Fact[] = [
     </section>
 
     <!-- Grade de seções -->
-    <section class="max-w-[var(--width-content-home)] mx-auto px-8 pt-24 pb-12 box-border">
+    <section class="max-w-[var(--width-content-home)] mx-auto px-5 sm:px-8 pt-14 sm:pt-24 pb-8 sm:pb-12 box-border">
       <!-- Cabeçalho da seção -->
       <p class="m-0 mb-2 font-mono text-[13px] font-bold tracking-[4px] uppercase text-brand-verde">
         Índice
       </p>
-      <h2 class="m-0 mb-2 font-display font-normal text-[56px] leading-none uppercase text-fg-default">
+      <h2 class="m-0 mb-2 font-display font-normal text-[36px] sm:text-[56px] leading-none uppercase text-fg-default">
         O que você vai encontrar aqui
       </h2>
-      <p class="m-0 mb-12 text-fg-muted text-[18px] max-w-[640px]">
+      <p class="m-0 mb-8 sm:mb-12 text-fg-muted text-[16px] sm:text-[18px] max-w-[640px]">
         O manual está dividido em três partes, da universidade como um todo até o curso de Ciência da Computação.
       </p>
 
       <!-- Cards de partes -->
-      <div class="grid [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))] gap-6">
+      <div class="grid [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
         <article
           v-for="part in parts"
           :key="part.num"
@@ -247,8 +247,8 @@ const facts: Fact[] = [
     </section>
 
     <!-- Strip de fatos em fundo escuro -->
-    <section class="max-w-[var(--width-content-home)] mx-auto px-8 py-12 box-border">
-      <div class="bg-fg-default text-bg-default p-12 grid [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))] gap-8">
+    <section class="max-w-[var(--width-content-home)] mx-auto px-5 sm:px-8 py-8 sm:py-12 box-border">
+      <div class="bg-fg-default text-bg-default p-6 sm:p-12 grid [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))] gap-8">
         <div
           v-for="f in facts"
           :key="f.big"
@@ -270,7 +270,7 @@ const facts: Fact[] = [
 
     <!-- Footer -->
     <footer class="border-t-4 border-brand-verde bg-bg-surface">
-      <div class="max-w-[var(--width-content-home)] mx-auto px-8 py-8 flex flex-wrap justify-between items-center gap-4 text-[14px] text-fg-muted">
+      <div class="max-w-[var(--width-content-home)] mx-auto px-5 sm:px-8 py-8 flex flex-wrap justify-between items-center gap-4 text-[14px] text-fg-muted">
         <span>Material produzido por [SEU NOME] · Graduando(a) em Ciência da Computação</span>
         <span class="font-mono text-[13px]">Fontes: prograd.ufabc.edu.br · ufabc.edu.br</span>
       </div>
