@@ -88,7 +88,7 @@ const html = computed(() => renderMarkdown(parts.value.rest))
  * (h2 Anton 34px, corpo fg-strong 1.7, tabelas com header mono).
  */
 .md-body :deep(h2) {
-  margin:         36px 0 16px;
+  margin:         48px 0 16px;
   font-family:    var(--font-display);
   font-weight:    400;
   font-size:      clamp(26px, 7vw, 34px);
@@ -97,6 +97,9 @@ const html = computed(() => renderMarkdown(parts.value.rest))
   text-transform: uppercase;
   color:          var(--color-fg-default);
   scroll-margin-top: 24px;
+}
+@media (max-width: 639px) {
+  .md-body :deep(h2) { margin-top: 36px; }
 }
 .md-body :deep(h3) {
   margin:      32px 0 8px;

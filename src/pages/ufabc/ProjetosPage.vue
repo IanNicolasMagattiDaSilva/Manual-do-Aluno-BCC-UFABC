@@ -121,7 +121,7 @@ const PROJETOS: Projeto[] = [
     <!-- Grid de cards -->
     <h2
       id="iniciativas"
-      class="mt-0 mb-6 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-0 mb-6 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Iniciativas
     </h2>
@@ -164,7 +164,7 @@ const PROJETOS: Projeto[] = [
     <!-- Como participar -->
     <h2
       id="como-participar"
-      class="mt-14 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-14 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Como participar
     </h2>

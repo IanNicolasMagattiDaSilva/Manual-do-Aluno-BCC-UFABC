@@ -100,7 +100,7 @@ const LIMITES: Limite[] = [
     <!-- Processo -->
     <h2
       id="processo"
-      class="mt-0 mb-6 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-0 mb-6 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Processo de matrícula
     </h2>
@@ -129,7 +129,7 @@ const LIMITES: Limite[] = [
     <!-- Limites de créditos -->
     <h2
       id="limites-creditos"
-      class="mt-14 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-14 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Limites de créditos
     </h2>
@@ -179,7 +179,7 @@ const LIMITES: Limite[] = [
     <!-- Trancamento -->
     <h2
       id="trancamento"
-      class="mt-12 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Trancamento
     </h2>
@@ -198,7 +198,7 @@ const LIMITES: Limite[] = [
     <!-- Prazos -->
     <h2
       id="prazos"
-      class="mt-12 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Prazos e calendário
     </h2>

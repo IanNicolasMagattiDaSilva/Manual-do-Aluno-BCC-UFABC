@@ -74,7 +74,7 @@ const links = computed(() =>
       </nav>
 
       <!-- Área de ações (busca + PDF) — injetada pelo layout pai -->
-      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto order-2 sm:order-none">
+      <div v-if="$slots.actions" class="flex flex-wrap items-center gap-3 w-full sm:w-auto order-2 sm:order-none">
         <slot name="actions" />
       </div>
 

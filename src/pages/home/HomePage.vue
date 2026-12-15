@@ -145,7 +145,7 @@ const facts: Fact[] = [
 
         <!-- Título principal -->
         <h1
-          class="m-0 font-display font-normal [font-size:clamp(48px,13vw,128px)] leading-[0.95] uppercase tracking-[0.5px]"
+          class="m-0 font-display font-normal [font-size:clamp(48px,9vw,128px)] leading-[0.95] uppercase tracking-[0.5px]"
           :style="{ color: t.title }"
         >
           Manual<br>do aluno

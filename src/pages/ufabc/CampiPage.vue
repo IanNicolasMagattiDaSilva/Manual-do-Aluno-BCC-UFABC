@@ -43,7 +43,7 @@ withDefaults(defineProps<{ tema?: Tema }>(), {
     <!-- Campi -->
     <h2
       id="campi"
-      class="mt-12 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Campi
     </h2>
@@ -95,7 +95,7 @@ withDefaults(defineProps<{ tema?: Tema }>(), {
     <!-- Cursos oferecidos -->
     <h2
       id="cursos"
-      class="mt-12 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Cursos oferecidos
     </h2>
@@ -108,7 +108,7 @@ withDefaults(defineProps<{ tema?: Tema }>(), {
     <!-- Bacharelado Interdisciplinar -->
     <h2
       id="bacharel-interdisciplinar"
-      class="mt-12 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Bacharelado Interdisciplinar
     </h2>
@@ -146,7 +146,7 @@ withDefaults(defineProps<{ tema?: Tema }>(), {
     <!-- Cursos específicos -->
     <h2
       id="cursos-especificos"
-      class="mt-12 mb-4 font-display font-normal text-[26px] sm:text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Cursos específicos
     </h2>
