@@ -18,7 +18,7 @@ const fileName = 'manual-aluno-bcc-ufabc.pdf'
   <a
     :href="href"
     :download="fileName"
-    class="flex items-center gap-2 h-11 px-[18px] bg-brand-azul text-white no-underline font-bold text-[14px] hover:bg-brand-azul-escuro transition-colors"
+    class="flex shrink-0 items-center gap-2 h-11 px-[18px] bg-brand-azul text-white! no-underline font-bold text-[14px] hover:bg-brand-azul-escuro transition-colors"
   >
     <svg
       aria-hidden="true"

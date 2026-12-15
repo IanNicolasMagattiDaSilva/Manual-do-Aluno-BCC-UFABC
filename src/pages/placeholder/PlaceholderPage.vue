@@ -10,7 +10,7 @@
 
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { Header, Sidebar } from '@features/navigation'
+import { Header, SidebarMenu } from '@features/navigation'
 import { SearchInput } from '@features/search'
 import { DownloadPdfButton } from '@features/pdf-export'
 import { Hero } from '@widgets/hero'
@@ -44,7 +44,7 @@ const query   = ref('')
     </Header>
 
     <!-- Home: sem sidebar -->
-    <div v-if="isHome" class="max-w-[var(--width-content-home)] mx-auto px-8 py-24 text-center">
+    <div v-if="isHome" class="max-w-[var(--width-content-home)] mx-auto px-5 sm:px-8 py-16 sm:py-24 text-center">
       <p class="font-mono text-[13px] font-bold tracking-[4px] uppercase text-brand-verde mb-4">
         Em construção
       </p>
@@ -59,9 +59,9 @@ const query   = ref('')
     <!-- Páginas de doc: com sidebar -->
     <div
       v-else
-      class="max-w-[var(--width-content-doc)] mx-auto px-8 flex flex-wrap gap-12 items-start box-border"
+      class="max-w-[var(--width-content-doc)] mx-auto px-4 sm:px-8 flex flex-wrap lg:gap-12 items-start box-border"
     >
-      <Sidebar :atual="title" />
+      <SidebarMenu :atual="title" />
 
       <main class="flex-[999_1_560px] min-w-0 py-10 pb-24">
         <Hero :titulo="title" :tema="tema" />

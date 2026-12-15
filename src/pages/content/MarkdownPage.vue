@@ -91,12 +91,15 @@ const html = computed(() => renderMarkdown(parts.value.rest))
   margin:         48px 0 16px;
   font-family:    var(--font-display);
   font-weight:    400;
-  font-size:      34px;
+  font-size:      clamp(26px, 7vw, 34px);
   line-height:    1.1;
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color:          var(--color-fg-default);
   scroll-margin-top: 24px;
+}
+@media (max-width: 639px) {
+  .md-body :deep(h2) { margin-top: 36px; }
 }
 .md-body :deep(h3) {
   margin:      32px 0 8px;

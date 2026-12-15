@@ -80,7 +80,7 @@ function linkClass(item: SidebarItem, atual: string): string {
 <template>
   <nav
     aria-label="Seções do manual"
-    class="w-[260px] py-10 font-sans text-[14px] leading-[1.5] text-fg-default box-border shrink-0"
+    class="w-full lg:w-[260px] pt-2 pb-6 lg:py-10 font-sans text-[14px] leading-[1.5] text-fg-default box-border shrink-0"
   >
     <div
       v-for="sec in NAV"

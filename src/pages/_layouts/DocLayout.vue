@@ -18,7 +18,7 @@
 
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { Header, Sidebar, PrevNext } from '@features/navigation'
+import { Header, SidebarMenu, PrevNext } from '@features/navigation'
 import { SearchInput } from '@features/search'
 import { DownloadPdfButton } from '@features/pdf-export'
 import { Hero } from '@widgets/hero'
@@ -41,6 +41,7 @@ const props = withDefaults(defineProps<{
 
 const query = ref('')
 const route = useRoute()
+
 
 /*
  * prev/next derivados de content.ts a partir da rota atual. Convertido para
@@ -71,17 +72,17 @@ const showPrevNext = computed(() =>
     </Header>
 
     <div
-      class="max-w-[var(--width-content-doc)] mx-auto px-8 flex flex-wrap gap-12 items-start box-border"
+      class="max-w-[var(--width-content-doc)] mx-auto px-4 sm:px-8 flex flex-wrap lg:gap-12 items-start box-border"
     >
-      <!-- Sidebar -->
-      <Sidebar :atual="title" />
+      <!-- Sidebar (gaveta no mobile) -->
+      <SidebarMenu :atual="title" />
 
       <!-- Conteúdo principal -->
-      <main class="flex-[999_1_560px] min-w-0 py-10 pb-24 max-w-[920px]">
+      <main class="flex-[999_1_560px] min-w-0 py-6 lg:py-10 pb-16 lg:pb-24 max-w-[920px]">
         <Hero v-if="title" :titulo="title" :parte="parte" :tema="tema" />
 
         <!-- Slot para o conteúdo da página -->
-        <div class="mt-10">
+        <div class="mt-8 sm:mt-10">
           <slot />
         </div>
 

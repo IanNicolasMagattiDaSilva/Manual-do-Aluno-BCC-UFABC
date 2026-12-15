@@ -188,7 +188,7 @@ function statusClass(status: Grade['status']): string {
     <!-- ------------------------------------------------------------------ -->
     <h2
       id="conceitos"
-      class="mt-12 mb-4 font-display font-normal text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Conceitos
     </h2>
@@ -257,7 +257,7 @@ function statusClass(status: Grade['status']): string {
     <!-- ------------------------------------------------------------------ -->
     <h2
       id="coeficientes"
-      class="mt-12 mb-6 font-display font-normal text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-12 mb-6 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Coeficientes
     </h2>
@@ -292,7 +292,7 @@ function statusClass(status: Grade['status']): string {
     <!-- ------------------------------------------------------------------ -->
     <h2
       id="boas-praticas"
-      class="mt-14 mb-4 font-display font-normal text-[34px] uppercase tracking-[0.3px] text-fg-default"
+      class="mt-14 mb-4 font-display font-normal [font-size:clamp(26px,7vw,34px)] uppercase tracking-[0.3px] text-fg-default"
     >
       Boas práticas
     </h2>
