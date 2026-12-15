@@ -163,7 +163,7 @@ const facts: Fact[] = [
         <div class="flex flex-wrap gap-3 mt-10">
           <RouterLink
             to="/ufabc/campi"
-            class="flex items-center h-[52px] px-5 sm:px-6 bg-fg-default text-bg-default no-underline font-semibold"
+            class="flex items-center h-[52px] px-5 sm:px-6 bg-fg-default text-bg-default! no-underline font-semibold"
           >
             Começar a leitura →
           </RouterLink>
