@@ -4,7 +4,9 @@ Complemento prático do `docs/GUIA.md`. O guia explica **como o projeto funciona
 
 ## Antes de começar: o mapa atual
 
-Leia isto uma vez. O PDF gerado é A4 retrato (51 páginas na última geração), com capa, índice, aberturas de parte, páginas internas e grade curricular.
+Leia isto uma vez. O PDF gerado é A4 retrato (28 páginas), com capa, índice, aberturas de parte e páginas internas.
+
+> **O PDF não sai mais da rota `/print`.** O `pnpm pdf` imprime o livro editorial em `pdf-livro/` (`manual.html` + `manual.css`, exportados do Claude Design). Editar um `.md` em `content/` **não** altera o PDF: texto e visual do PDF são editados nesses dois arquivos, e os números de página do índice (escritos à mão no HTML) são conferidos por `pnpm pdf:check`. A rota `/print`, `PrintLayout`, `src/pages/print/` e o `pagedjs` continuam no repositório só como prévia/legado e não alimentam o PDF; as partes deste documento sobre elas descrevem esse fluxo antigo.
 
 | Parte | Como o **site** é feito | Como o **PDF** é feito |
 |---|---|---|
@@ -448,7 +450,7 @@ Requer Node 18.12+ e pnpm. Se o `pnpm` não existir no terminal, ative-o com `co
 pnpm install
 ```
 
-`playwright` e `pagedjs` são dependências opcionais, necessárias para gerar o PDF. Se a instalação delas falhar, o site funciona mas o `pnpm pdf` não. Na primeira vez, o Playwright pode pedir para baixar o navegador:
+`playwright` é dependência opcional, necessária para gerar o PDF (`pagedjs` só serve à prévia `/print`). Se a instalação delas falhar, o site funciona mas o `pnpm pdf` não. Na primeira vez, o Playwright pode pedir para baixar o navegador:
 
 ```bash
 pnpm exec playwright install chromium
@@ -480,22 +482,17 @@ Serve `dist/` em `http://localhost:4173`. Deixe rodando.
 
 ### Gerar o PDF
 
-Em dois terminais, com `build` já feito:
+Não precisa de `build` nem de `preview`:
 
 ```bash
-# terminal 1
-pnpm preview
-
-# terminal 2
 pnpm pdf
 ```
 
-Saída padrão: `dist/guia.pdf`. Variáveis opcionais (`PREVIEW_URL`, `PDF_OUTPUT`):
+Saída padrão: `dist/guia.pdf` (espelhado em `public/guia.pdf`). Variável opcional `PDF_OUTPUT`:
 
 ```powershell
 # PowerShell
 $env:PDF_OUTPUT = "dist/manual.pdf"
-$env:PREVIEW_URL = "http://localhost:4173"
 pnpm pdf
 ```
 
@@ -504,9 +501,9 @@ pnpm pdf
 PDF_OUTPUT=dist/manual.pdf pnpm pdf
 ```
 
-O script abre `/print`, confere que cada página com `pdf: true` foi renderizada (e que o navegador não registrou erros), espera o Paged.js terminar (até 60 s) e salva. Imprime mensagens `[pdf] ...`; termina com `[pdf] Pronto.`.
+O script abre `pdf-livro/manual.html`, confere que o navegador não registrou erros e que as fontes (Anton, Inter, JetBrains Mono, Latin Modern Math) carregaram, e salva o PDF. Imprime mensagens `[pdf] ...`.
 
-Para conferir o arquivo gerado (PDF íntegro, tamanho plausível, páginas suficientes):
+Para conferir o arquivo gerado (PDF íntegro, tamanho plausível e números de página do índice batendo com a página real de cada parte e seção):
 
 ```bash
 pnpm pdf:check
@@ -554,10 +551,10 @@ O arquivo `.github/workflows/ci.yml` roda a cada push na `main` e a cada pull re
 | Cartões ou selos não aparecem | Cartões: `::::cards` externo e `:::` fechando cada `:::card`. Selos: o cabeçalho da primeira coluna deve ser exatamente `Conceito` e a célula só a letra (A, B, C, D, F, O ou I). |
 | Página aparece na ordem errada | Valor de `order`. Sem ele vale 999. |
 | Anterior/próximo aponta para página inesperada ou inexistente | Ele segue o `order` de **todos** os `.md`, inclusive os sem rota no site. |
-| PDF em branco, incompleto ou sem paginação | Rodou `pnpm build` antes? O `pnpm preview` está rodando na porta 4173? Se o script reclama de `playwright`/`pagedjs`, reinstale (`pnpm install`). |
-| `pnpm pdf` dá "timeout" esperando o Paged.js | O preview não está de pé ou a página `/print` tem erro. Abra `http://localhost:4173/print` no navegador e veja o console. |
+| PDF sem a formatação esperada | Confira `pdf-livro/manual.css` e se `pnpm pdf` não acusou fonte ausente. Chromium abaixo de 131 ignora cabeçalho e rodapé das páginas. Se o script reclama de `playwright`, reinstale (`pnpm install`). |
+| `pnpm pdf:check` diz que o índice não bate | Alguma seção mudou de página. Corrija os números `<span class="pg">` do índice em `pdf-livro/manual.html` para os que o check informa. |
 | `pnpm pdf` falha com navegador não encontrado | Rode `pnpm exec playwright install chromium`. |
-| PDF antigo mesmo depois de editar | O preview serve `dist/` (build antigo). Refaça `pnpm build`, reinicie o preview. |
+| PDF antigo mesmo depois de editar um `.md` | Esperado: o PDF não lê `content/`. Edite `pdf-livro/manual.html` e rode `pnpm pdf`. |
 | Imagem não aparece | Caminho: coloque o arquivo em `public/` e use caminho absoluto (`/nome.png`); confira maiúsculas/minúsculas e extensão. Não há convenção testada (a confirmar). |
 | Aviso (`> [!TIP]`) apareceu como citação comum | O marcador precisa estar sozinho na primeira linha da citação e em maiúsculas, com um dos 5 tipos válidos. |
 | Alteração de `.md` não aparece no site da UFABC | Esperado: as páginas UFABC do site são `.vue`. Edite também o `.vue`. |
