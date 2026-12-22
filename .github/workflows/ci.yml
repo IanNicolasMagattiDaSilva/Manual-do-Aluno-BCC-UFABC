@@ -82,7 +82,9 @@ jobs:
       - name: Instalar Chromium (Playwright)
         run: pnpm exec playwright install --with-deps chromium
       - name: Gerar o PDF em dist/guia.pdf
-        run: pnpm pdf
+        run: |
+          pnpm pdf
+          pnpm pdf:check
       - name: Fallback SPA e desligar Jekyll
         run: |
           cp dist/index.html dist/404.html

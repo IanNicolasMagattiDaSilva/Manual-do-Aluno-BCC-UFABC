@@ -29,7 +29,20 @@ async function main() {
     page.on('requestfailed', (r) => errors.push(`falhou: ${r.url()}`))
 
     await page.goto(pathToFileURL(BOOK).toString(), { waitUntil: 'load' })
-    await page.evaluate(() => document.fonts.ready)
+    // Falha se alguma fonte não carregar: o Chromium trocaria por sans-serif em
+    // silêncio e a paginação (e o índice) sairia errada.
+    const notLoaded = await page.evaluate(async (families) => {
+      const bad: string[] = []
+      for (const f of families) {
+        try {
+          const faces = await document.fonts.load(`1em "${f}"`)
+          if (faces.length === 0 || faces.some((x) => x.status !== 'loaded')) bad.push(f)
+        } catch { bad.push(f) }
+      }
+      await document.fonts.ready
+      return bad
+    }, ['Anton', 'Inter', 'JetBrains Mono', 'Latin Modern Math'])
+    if (notLoaded.length) throw new Error('Fontes não carregadas: ' + notLoaded.join(', '))
     if (errors.length) throw new Error('Erros no navegador:\n  ' + errors.join('\n  '))
 
     mkdirSync(dirname(OUTPUT_PATH), { recursive: true })

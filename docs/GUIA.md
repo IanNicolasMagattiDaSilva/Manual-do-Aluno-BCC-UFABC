@@ -6,9 +6,11 @@ Documentação do repositório `manual-do-aluno-bcc-ufabc`. Escrita para quem va
 
 O Manual do Aluno BCC-UFABC é um guia para estudantes do Bacharelado em Ciência da Computação da UFABC. Reúne informações sobre a universidade (campi, matrícula, avaliação, projetos), sobre o Bacharelado em Ciência e Tecnologia (BC&T) e sobre o próprio BCC (grade, PPCs).
 
-O mesmo material sai em dois formatos: um **site** para leitura online e um **PDF** para leitura offline ou impressão. O PDF é montado a partir de uma rota especial do site (`/print`), que é aberta por um navegador automatizado e salva como arquivo.
+O mesmo material sai em dois formatos: um **site** para leitura online e um **PDF** para leitura offline ou impressão. O PDF é gerado a partir do livro editorial em `pdf-livro/` (HTML + CSS), aberto por um navegador automatizado (Playwright) e salvo como arquivo.
 
-Os textos ficam em arquivos Markdown na pasta `content/`. O site é feito com Vue 3 e Vite, o estilo com Tailwind CSS, e o PDF com Paged.js e Playwright.
+> **O PDF não sai mais da rota `/print`.** O `pnpm pdf` imprime o livro editorial em `pdf-livro/` (`manual.html` + `manual.css`, exportados do Claude Design). Editar um `.md` em `content/` **não** altera o PDF: texto e visual do PDF são editados nesses dois arquivos, e os números de página do índice (escritos à mão no HTML) são conferidos por `pnpm pdf:check`. A rota `/print`, `PrintLayout`, `src/pages/print/` e o `pagedjs` continuam no repositório só como prévia/legado e não alimentam o PDF; as partes deste documento sobre elas descrevem esse fluxo antigo.
+
+Os textos ficam em arquivos Markdown na pasta `content/`. O site é feito com Vue 3 e Vite, o estilo com Tailwind CSS, e o PDF com Playwright.
 
 ## 2. Organização de pastas
 
@@ -52,6 +54,8 @@ Há dois caminhos. Para BC&T e BCC eles partem da mesma fonte (o `.md`). Só a *
 4. O rodapé "anterior / próximo" vem de `getPrevNext()` em `content.ts`, que usa o campo `order` dos `.md`.
 
 ### b) Caminho do PDF
+
+> Atual: `scripts/generate-pdf.ts` abre `pdf-livro/manual.html` e imprime em A4. Os passos abaixo descrevem o fluxo antigo (`/print` + Paged.js), mantido só como prévia.
 
 1. O script `scripts/generate-pdf.ts` abre `/print` no navegador (Playwright) e espera o Paged.js terminar a paginação.
 2. `/print` renderiza `PrintPage.vue`, que dentro do `PrintLayout.vue` empilha, nesta ordem: `PdfCapa`, `PdfSumario`, `PdfMarkdownPages`, `PdfGrade`. O resultado é A4 retrato (51 páginas na última geração).
@@ -97,11 +101,10 @@ Passo a passo:
 4. Antes de publicar, confira o formato dos `.md` com `pnpm lint:content` (mostra arquivo e linha de cada erro), rode `pnpm test` e confira se compila: `pnpm build` (checa os tipos e gera `dist/`). O CI do GitHub roda os mesmos passos e gera o PDF a cada push.
 5. Para gerar o arquivo PDF:
    ```bash
-   pnpm build
-   pnpm preview        # deixe rodando (http://localhost:4173)
-   pnpm pdf            # em outro terminal; grava dist/guia.pdf
+   pnpm pdf            # grava dist/guia.pdf (e espelha em public/guia.pdf)
+   pnpm pdf:check      # confere o PDF e os números de página do índice
    ```
-   O `pnpm pdf` exige `playwright` e `pagedjs` instalados (dependências opcionais). A URL e o destino podem ser mudados com as variáveis `PREVIEW_URL` e `PDF_OUTPUT`.
+   O `pnpm pdf` exige `playwright` (dependência opcional) com Chromium 131+. Não precisa de `build` nem de `preview`. O destino pode ser mudado com `PDF_OUTPUT`.
 
 Mudanças de texto em `content/*.md` não exigem mexer em código. Os `.md` devem estar em **LF**, não CRLF (veja "Pontos a verificar").
 

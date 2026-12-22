@@ -4,7 +4,7 @@
 
 Site estático do **Manual do Aluno BCC UFABC**, gerado a partir de arquivos Markdown
 (`content/`), com leitura online confortável (sidebar, sumário, prev/next, busca) e
-exportação de PDF vetorial via Paged.js + Playwright no CI. Sem backend, sem login.
+exportação de PDF vetorial via Playwright no CI (livro HTML em `pdf-livro/`). Sem backend, sem login.
 
 ---
 
@@ -144,6 +144,10 @@ explicando o uso e por que o token existente não serve. Espelhar em
 ---
 
 ## 7. Convenção de PDF
+
+> **O PDF não sai mais da rota `/print`.** O `pnpm pdf` imprime o livro editorial em `pdf-livro/` (`manual.html` + `manual.css`, exportados do Claude Design). Editar um `.md` em `content/` **não** altera o PDF: texto e visual do PDF são editados nesses dois arquivos, e os números de página do índice (escritos à mão no HTML) são conferidos por `pnpm pdf:check`. A rota `/print`, `PrintLayout`, `src/pages/print/` e o `pagedjs` continuam no repositório só como prévia/legado e não alimentam o PDF; as partes deste documento sobre elas descrevem esse fluxo antigo.
+
+O que segue vale para a rota `/print` (legado):
 
 - A rota `/print` usa `PrintLayout.vue` com `print.css` importado nele.
 - `print.css` define `@page`, quebras de página, cabeçalho/rodapé com `string-set`.
