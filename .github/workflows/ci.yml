@@ -40,17 +40,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
       - name: Instalar Chromium (Playwright)
         run: pnpm exec playwright install --with-deps chromium
-      - name: Subir o preview e gerar o PDF
-        run: |
-          pnpm preview --port 4173 &
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4173/ >/dev/null && break
-            sleep 1
-          done
-          pnpm pdf
+      - name: Gerar o PDF (livro em pdf-livro/)
+        run: pnpm pdf
       - name: Verificar o PDF
         run: pnpm pdf:check
       - name: Guardar o PDF como artefato
@@ -89,15 +82,7 @@ jobs:
       - name: Instalar Chromium (Playwright)
         run: pnpm exec playwright install --with-deps chromium
       - name: Gerar o PDF em dist/guia.pdf
-        env:
-          VITE_BASE_URL: /${{ github.event.repository.name }}/
-        run: |
-          pnpm preview --port 4173 &
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4173/ >/dev/null && break
-            sleep 1
-          done
-          pnpm pdf
+        run: pnpm pdf
       - name: Fallback SPA e desligar Jekyll
         run: |
           cp dist/index.html dist/404.html

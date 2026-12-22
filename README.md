@@ -47,19 +47,18 @@ Se aparecer `504 Outdated Optimize Dep` ou rotas que não abrem depois de trocar
 
 ## Geração de PDF
 
-> Requer `playwright` e `pagedjs` (`optionalDependencies`, instalados com `pnpm install`).
-> Na primeira vez, baixe o navegador: `pnpm exec playwright install chromium`.
+> Requer `playwright` (`optionalDependencies`). Na primeira vez: `pnpm exec playwright install chromium` (Chromium 131+).
 
 ```bash
-pnpm build
-pnpm preview             # deixe rodando em localhost:4173 (outro terminal)
-pnpm pdf                 # gera dist/guia.pdf
+pnpm pdf                 # gera dist/guia.pdf (e espelha em public/guia.pdf)
 pnpm pdf:check           # confere se o PDF está íntegro
 ```
 
-O script `scripts/generate-pdf.ts` abre `/print` no Chromium headless,
-confere que cada página com `pdf: true` foi renderizada, aguarda o sinal
-`window.__PAGED_DONE__ = true` do Paged.js e salva o PDF.
+O PDF vem do livro editorial em `pdf-livro/` (`manual.html` + `manual.css`,
+exportados do Claude Design; fontes Anton, Inter, JetBrains Mono e Latin Modern Math
+em `pdf-livro/fonts/`). O script `scripts/generate-pdf.ts` abre esse HTML no Chromium
+headless e imprime em A4. Para mudar texto ou visual, edite esses dois arquivos;
+o índice tem os números de página escritos à mão, então confira-os se as páginas mudarem.
 
 ## Testes e lint
 

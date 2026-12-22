@@ -3,11 +3,9 @@
  * Uso: pnpm pdf:check   (depois de pnpm pdf)
  *
  * Confere: arquivo existe, é um PDF íntegro (cabeçalho %PDF e %%EOF),
- * tem tamanho plausível e ao menos uma página por página `pdf: true`
- * (capa e sumário contam como extras).
+ * tem tamanho plausível e exatamente 28 páginas (as do índice do livro).
  */
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { expectedPdfPages } from './pdf-shared'
 
 const OUTPUT_PATH = process.env['PDF_OUTPUT'] ?? 'dist/guia.pdf'
 const MIN_BYTES   = 20_000
@@ -29,11 +27,10 @@ if (!text.trimEnd().endsWith('%%EOF'))    fail('Marcador %%EOF ausente: PDF trun
 if (size < MIN_BYTES)                     fail(`PDF muito pequeno (${size} bytes < ${MIN_BYTES}).`)
 
 const pages    = (text.match(/\/Type\s*\/Page(?![s\w])/g) ?? []).length
-const expected = expectedPdfPages().length
-if (expected === 0)       fail('Nenhuma página com "pdf: true" em content/.')
-if (pages < expected)     fail(`PDF tem ${pages} páginas, mas há ${expected} páginas de conteúdo com pdf: true.`)
+const expected = 28 // livro em pdf-livro/ (capa, índice, 3 aberturas e o conteúdo)
+if (pages !== expected)   fail(`PDF tem ${pages} páginas, esperado ${expected} (o índice em pdf-livro/ depende disso).`)
 
-console.log(`[pdf:check] ${OUTPUT_PATH}: ${(size / 1024).toFixed(0)} KB, ${pages} páginas (esperado ≥ ${expected}).`)
+console.log(`[pdf:check] ${OUTPUT_PATH}: ${(size / 1024).toFixed(0)} KB, ${pages} páginas (esperado ${expected}).`)
 
 if (errors.length) {
   for (const e of errors) console.error(`[pdf:check] ✗ ${e}`)
